@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+
+<HBox prefHeight="768" prefWidth="1366" styleClass="root-bg" stylesheets="@../style.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.karaokeapp.controller.LoginController">
+
+    <!-- PANEL KIRI -->
+    <StackPane maxWidth="480" minWidth="480" prefWidth="480" styleClass="side-gradient">
+        <Circle fill="rgba(255,255,255,0.06)" radius="180" translateX="-200" translateY="-280" />
+        <Circle fill="rgba(255,255,255,0.05)" radius="120" translateX="180" translateY="300" />
+
+        <VBox alignment="CENTER_LEFT" spacing="18">
+            <padding><Insets left="60" /></padding>
+            <Label prefWidth="171.0" style="-fx-font-size:110px; -fx-text-fill:pink;" text="🎤" />
+            <Label styleClass="brand-title" text="ZeramixSong 🎼" />
+            <Label maxWidth="320" style="-fx-font-size:20px; -fx-text-fill:pink; -fx-font-style:bold;" text="Cari Suara Looo!!!!" wrapText="true" />
+
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label style="-fx-font-size:28px; -fx-text-fill:pink;" text="🎶" />
+                <Label style="-fx-font-size:28px; -fx-text-fill:lightblue;" text="🎵" />
+                <Label style="-fx-font-size:28px; -fx-text-fill:lightblue;" text="🎧" />
+                <Label style="-fx-font-size:28px; -fx-text-fill:pink;" text="🍸" />
+            </HBox>
+        </VBox>
+    </StackPane>
+
+    <!-- PANEL KANAN -->
+    <StackPane styleClass="root-bg" HBox.hgrow="ALWAYS">
+        <Circle fill="rgba(122,40,64,0.05)" radius="150" translateX="-450" translateY="-300" />
+        <Circle fill="rgba(122,40,64,0.06)" radius="100" translateX="480" translateY="-250" />
+        <Circle fill="rgba(122,40,64,0.04)" radius="200" translateX="420" translateY="320" />
+        <Label style="-fx-font-size:140px; -fx-text-fill:rgba(122,40,64,0.06);" text="🎤" translateX="-420" translateY="280" />
+
+        <VBox alignment="CENTER" spacing="30">
+            <VBox alignment="CENTER" spacing="20">
+                <StackPane>
+                    <Circle radius="60" styleClass="avatar-circle" />
+                    <Label prefHeight="103.0" prefWidth="71.0" style="-fx-font-size:70px; -fx-text-fill:white;" text="👤" />
+                </StackPane>
+                <Label style="-fx-font-size:25px; -fx-font-weight:bold; -fx-text-fill:#7A2840;" text="Selamat Datang" />
+                <Label style="-fx-font-size:15px; -fx-text-fill:#A85A7D;" text="Silakan masuk untuk melanjutkan" />
+            </VBox>
+
+            <VBox maxWidth="420" spacing="25">
+                <VBox spacing="2">
+                    <Label style="-fx-text-fill:#8C3F66; -fx-font-weight:bold; -fx-font-size:18px;" text="UserName" />
+                    <TextField fx:id="usernameField" prefWidth="380" style="-fx-font-size:18px;" styleClass="underline-field" />
+                </VBox>
+                <VBox spacing="2">
+                    <Label style="-fx-text-fill:#8C3F66; -fx-font-weight:bold; -fx-font-size:18px;" text="Password" />
+                    <PasswordField fx:id="passwordField" prefWidth="380" style="-fx-font-size:18px;" styleClass="underline-field" />
+                </VBox>
+            </VBox>
+
+            <Button onAction="#handleLogin" styleClass="btn-login" text="LOGIN" />
+            <Label fx:id="errorLabel" style="-fx-text-fill:red; -fx-font-size:20px;" />
+        </VBox>
+    </StackPane>
+</HBox>

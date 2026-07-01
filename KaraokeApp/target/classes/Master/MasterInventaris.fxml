@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="16" styleClass="root-bg" stylesheets="@../style.css"
+      xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/17"
+      fx:controller="org.example.karaokeapp.ControlMaster.MasterInventarisController">
+    <padding><Insets top="25" right="35" bottom="25" left="35"/></padding>
+
+    <!-- HEADER -->
+    <HBox alignment="CENTER_LEFT">
+        <Label text="MASTER INVENTARIS" styleClass="page-title"/>
+    </HBox>
+
+    <!-- FORM -->
+    <VBox styleClass="stat-card" spacing="14">
+        <padding><Insets top="20" right="24" bottom="20" left="24"/></padding>
+        <Label text="Form Data Barang / Inventaris" styleClass="section-header-label"/>
+
+        <GridPane hgap="20" vgap="14">
+            <columnConstraints>
+                <ColumnConstraints minWidth="120" prefWidth="130"/>
+                <ColumnConstraints prefWidth="280" hgrow="ALWAYS"/>
+                <ColumnConstraints minWidth="120" prefWidth="130"/>
+                <ColumnConstraints prefWidth="280" hgrow="ALWAYS"/>
+            </columnConstraints>
+
+            <!-- Row 0: Room | Nama Barang -->
+            <Label text="Room"
+                   style="-fx-font-size:13px; -fx-font-weight:bold;"
+                   GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <ComboBox fx:id="roomCB" promptText="Pilih Room"
+                      style="-fx-font-size:13px; -fx-pref-height:36px;"
+                      maxWidth="Infinity"
+                      GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+            <Label text="Nama Barang"
+                   style="-fx-font-size:13px; -fx-font-weight:bold;"
+                   GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+            <TextField fx:id="namaBarangTF" promptText="Masukkan nama barang"
+                       style="-fx-font-size:13px; -fx-pref-height:36px;"
+                       GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+            <!-- Row 1: Kategori | Harga -->
+            <Label text="Kategori"
+                   style="-fx-font-size:13px; -fx-font-weight:bold;"
+                   GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <ComboBox fx:id="kategoriCB" promptText="Pilih kategori"
+                      style="-fx-font-size:13px; -fx-pref-height:36px;"
+                      maxWidth="Infinity"
+                      GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+            <Label text="Harga (Rp)"
+                   style="-fx-font-size:13px; -fx-font-weight:bold;"
+                   GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+            <TextField fx:id="hargaTF" promptText="Contoh: 500000"
+                       style="-fx-font-size:13px; -fx-pref-height:36px;"
+                       GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+        </GridPane>
+
+        <!-- TOMBOL AKSI -->
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <Button text="+ Tambah" onAction="#handleTambah"
+                    style="-fx-font-size:13px; -fx-pref-height:36px; -fx-pref-width:120px;"
+                    styleClass="stat-card-dark"/>
+            <Button text="✎ Update" onAction="#handleUpdate"
+                    style="-fx-font-size:13px; -fx-pref-height:36px; -fx-pref-width:120px;"
+                    styleClass="stat-card-pink"/>
+            <Button text="✖ Hapus" onAction="#handleHapus"
+                    style="-fx-font-size:13px; -fx-pref-height:36px; -fx-pref-width:120px;"
+                    styleClass="stat-card-maroon"/>
+            <Button text="↺ Reset" onAction="#handleReset"
+                    style="-fx-font-size:13px; -fx-pref-height:36px; -fx-pref-width:120px;"/>
+        </HBox>
+
+        <Label fx:id="pesanLabel" style="-fx-font-size:13px;"/>
+    </VBox>
+
+    <!-- TABEL -->
+    <TableView fx:id="tabelBarang" VBox.vgrow="ALWAYS"
+               style="-fx-font-size:13px; -fx-background-color: white;">
+        <columns>
+            <TableColumn fx:id="colId"       text="ID"       prefWidth="60"/>
+            <TableColumn fx:id="colRoom"     text="Room"     prefWidth="150"/>
+            <TableColumn fx:id="colNama"     text="Nama Barang"  prefWidth="250"/>
+            <TableColumn fx:id="colKategori" text="Kategori" prefWidth="160"/>
+            <TableColumn fx:id="colHarga"    text="Harga"    prefWidth="160"/>
+        </columns>
+        <placeholder>
+            <Label text="Belum ada data barang." style="-fx-font-size:13px; -fx-text-fill:#333333;"/>
+        </placeholder>
+    </TableView>
+</VBox>

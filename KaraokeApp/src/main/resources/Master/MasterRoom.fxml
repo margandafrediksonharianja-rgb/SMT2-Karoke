@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="16"
+      styleClass="root-bg"
+      stylesheets="@../style.css"
+      xmlns="http://javafx.com/javafx/26"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.karaokeapp.ControlMaster.MasterRoomController">
+
+    <padding>
+        <Insets top="25" right="35" bottom="25" left="35"/>
+    </padding>
+
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT">
+        <Label text="MASTER ROOM"
+               styleClass="page-title"/>
+    </HBox>
+
+    <!-- Form -->
+    <VBox spacing="14" styleClass="stat-card">
+
+        <padding>
+            <Insets top="20" right="24" bottom="20" left="24"/>
+        </padding>
+
+        <Label text="Form Data Room"
+               styleClass="section-header-label"/>
+
+        <GridPane hgap="20" vgap="14">
+
+            <columnConstraints>
+                <ColumnConstraints minWidth="100" prefWidth="120"/>
+                <ColumnConstraints hgrow="ALWAYS" prefWidth="280"/>
+
+                <ColumnConstraints minWidth="100" prefWidth="120"/>
+                <ColumnConstraints hgrow="ALWAYS" prefWidth="280"/>
+            </columnConstraints>
+
+            <!-- Row 0 -->
+
+            <Label text="Nama Room"
+                   style="-fx-font-size:13px; -fx-font-weight:bold;"
+                   GridPane.columnIndex="0"
+                   GridPane.rowIndex="0"/>
+
+            <TextField fx:id="namaRoomTF"
+                       promptText="Masukkan nama room"
+                       style="-fx-font-size:13px; -fx-pref-height:36px;"
+                       GridPane.columnIndex="1"
+                       GridPane.rowIndex="0"/>
+
+            <Label text="Jenis Room"
+                   style="-fx-font-size:13px; -fx-font-weight:bold;"
+                   GridPane.columnIndex="2"
+                   GridPane.rowIndex="0"/>
+
+            <ComboBox fx:id="jenisRoomCB"
+                      promptText="Pilih jenis room"
+                      maxWidth="Infinity"
+                      style="-fx-font-size:13px; -fx-pref-height:36px;"
+                      GridPane.columnIndex="3"
+                      GridPane.rowIndex="0"/>
+
+            <!-- Row 1 -->
+
+            <Label text="Kapasitas"
+                   style="-fx-font-size:13px; -fx-font-weight:bold;"
+                   GridPane.columnIndex="0"
+                   GridPane.rowIndex="1"/>
+
+            <TextField fx:id="kapasitasTF"
+                       promptText="Masukkan kapasitas"
+                       style="-fx-font-size:13px; -fx-pref-height:36px;"
+                       GridPane.columnIndex="1"
+                       GridPane.rowIndex="1"/>
+
+            <Label text="Status"
+                   style="-fx-font-size:13px; -fx-font-weight:bold;"
+                   GridPane.columnIndex="2"
+                   GridPane.rowIndex="1"/>
+
+            <ComboBox fx:id="statusCB"
+                      promptText="Pilih status"
+                      maxWidth="Infinity"
+                      style="-fx-font-size:13px; -fx-pref-height:36px;"
+                      GridPane.columnIndex="3"
+                      GridPane.rowIndex="1"/>
+
+            <!-- Row 2 -->
+
+            <Label text="Tarif Weekday"
+                   style="-fx-font-size:13px; -fx-font-weight:bold;"
+                   GridPane.columnIndex="0"
+                   GridPane.rowIndex="2"/>
+
+            <TextField fx:id="tarifWeekdayTF"
+                       promptText="Masukkan tarif weekday"
+                       style="-fx-font-size:13px; -fx-pref-height:36px;"
+                       GridPane.columnIndex="1"
+                       GridPane.rowIndex="2"/>
+
+            <Label text="Tarif Weekend"
+                   style="-fx-font-size:13px; -fx-font-weight:bold;"
+                   GridPane.columnIndex="2"
+                   GridPane.rowIndex="2"/>
+
+            <TextField fx:id="tarifWeekendTF"
+                       promptText="Masukkan tarif weekend"
+                       style="-fx-font-size:13px; -fx-pref-height:36px;"
+                       GridPane.columnIndex="3"
+                       GridPane.rowIndex="2"/>
+
+            <!-- Row 3 -->
+
+            <Label text="Tambahan / Jam"
+                   style="-fx-font-size:13px; -fx-font-weight:bold;"
+                   GridPane.columnIndex="0"
+                   GridPane.rowIndex="3"/>
+
+            <TextField fx:id="tambahanPerJamTF"
+                       promptText="Masukkan tambahan per jam"
+                       style="-fx-font-size:13px; -fx-pref-height:36px;"
+                       GridPane.columnIndex="1"
+                       GridPane.rowIndex="3"/>
+
+            <rowConstraints>
+                <RowConstraints/>
+                <RowConstraints/>
+                <RowConstraints/>
+                <RowConstraints/>
+            </rowConstraints>
+
+        </GridPane>
+
+        <!-- Tombol -->
+
+        <HBox spacing="12" alignment="CENTER_LEFT">
+
+            <Button text="+ Tambah"
+                    onAction="#handleTambah"
+                    styleClass="stat-card-green"
+                    style="-fx-font-size:13px; -fx-pref-height:36px; -fx-pref-width:120px;"/>
+
+            <Button text="Update"
+                    onAction="#handleUpdate"
+                    styleClass="stat-card-blue"
+                    style="-fx-font-size:13px; -fx-pref-height:36px; -fx-pref-width:120px;"/>
+
+            <Button text="✖ Hapus"
+                    onAction="#handleHapus"
+                    styleClass="stat-card-red"
+                    style="-fx-font-size:13px; -fx-pref-height:36px; -fx-pref-width:120px;"/>
+
+            <Button text="↺ Reset"
+                    onAction="#handleReset"
+                    style="-fx-font-size:13px; -fx-pref-height:36px; -fx-pref-width:120px;"/>
+
+        </HBox>
+
+        <Label fx:id="pesanLabel"
+               style="-fx-font-size:13px;"/>
+
+    </VBox>
+
+    <!-- Table -->
+
+    <TableView fx:id="tabelRoom" VBox.vgrow="ALWAYS">
+
+        <columns>
+
+            <TableColumn fx:id="colId"
+                         text="ID"
+                         prefWidth="60"/>
+
+            <TableColumn fx:id="colNamaRoom"
+                         text="Nama Room"
+                         prefWidth="160"/>
+
+            <TableColumn fx:id="colJenisRoom"
+                         text="Jenis Room"
+                         prefWidth="120"/>
+
+            <TableColumn fx:id="colKapasitas"
+                         text="Kapasitas"
+                         prefWidth="100"/>
+
+            <TableColumn fx:id="colTarifWeekday"
+                         text="Tarif Weekday"
+                         prefWidth="140"/>
+
+            <TableColumn fx:id="colTarifWeekend"
+                         text="Tarif Weekend"
+                         prefWidth="140"/>
+
+            <TableColumn fx:id="colTambahanPerJam"
+                         text="Tambahan/Jam"
+                         prefWidth="140"/>
+
+            <TableColumn fx:id="colStatus"
+                         text="Status"
+                         prefWidth="100"/>
+
+        </columns>
+
+        <placeholder>
+            <Label text="Belum ada data room."
+                   style="-fx-font-size:13px;"/>
+        </placeholder>
+
+    </TableView>
+
+</VBox>

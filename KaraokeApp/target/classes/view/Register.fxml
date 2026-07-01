@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/17"
+      fx:controller="org.example.karaokeapp.controller.RegisterController"
+      prefWidth="1366" prefHeight="768" styleClass="root-bg" stylesheets="@../style.css">
+
+    <StackPane prefWidth="480" minWidth="480" maxWidth="480" styleClass="side-gradient">
+        <VBox alignment="CENTER_LEFT" spacing="20">
+            <padding><Insets left="60"/></padding>
+            <Label text="SIGN IN" styleClass="brand-title"/>
+            <Label text="🎤" style="-fx-font-size:80px; -fx-text-fill:white;"/>
+            <Label text="LOGIN" styleClass="pill-login"/>
+        </VBox>
+    </StackPane>
+
+    <VBox alignment="TOP_CENTER" spacing="16" HBox.hgrow="ALWAYS">
+        <padding><Insets top="60" right="80" bottom="40" left="80"/></padding>
+
+        <VBox spacing="2">
+            <Label text="Nama Lengkap" styleClass="field-label"/>
+            <TextField fx:id="namaLengkapField" styleClass="underline-field"/>
+        </VBox>
+        <VBox spacing="2">
+            <Label text="Posisi" styleClass="field-label"/>
+            <ComboBox fx:id="posisiComboBox" styleClass="underline-field" maxWidth="Infinity"/>
+        </VBox>
+        <VBox spacing="2">
+            <Label text="Nomor tlp" styleClass="field-label"/>
+            <TextField fx:id="nomorTlpField" styleClass="underline-field"/>
+        </VBox>
+        <VBox spacing="2">
+            <Label text="Alamat" styleClass="field-label"/>
+            <TextField fx:id="alamatField" styleClass="underline-field"/>
+        </VBox>
+        <VBox spacing="2">
+            <Label text="Email" styleClass="field-label"/>
+            <TextField fx:id="emailField" styleClass="underline-field"/>
+        </VBox>
+        <VBox spacing="2">
+            <Label text="UserName" styleClass="field-label"/>
+            <TextField fx:id="usernameField" styleClass="underline-field"/>
+        </VBox>
+        <VBox spacing="2">
+            <Label text="Password" styleClass="field-label"/>
+            <PasswordField fx:id="passwordField" styleClass="underline-field"/>
+        </VBox>
+
+        <Button text="LOGIN" styleClass="btn-login" onAction="#handleRegister"/>
+    </VBox>
+</HBox>

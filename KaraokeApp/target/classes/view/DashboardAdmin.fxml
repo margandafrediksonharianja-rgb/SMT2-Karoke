@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Circle?>
+
+<BorderPane fx:id="rootPane"
+            xmlns:fx="http://javafx.com/fxml/1"
+            xmlns="http://javafx.com/javafx/17"
+            fx:controller="org.example.karaokeapp.controller.DashboardAdminController"
+            prefWidth="1440"
+            prefHeight="820"
+            styleClass="root-bg"
+            stylesheets="@../style.css">
+
+    <left>
+        <VBox prefWidth="280" styleClass="sidebar" spacing="8">
+            <padding>
+                <Insets top="30" right="20" bottom="30" left="20"/>
+            </padding>
+
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Circle radius="28" fill="WHITE"/>
+                <VBox>
+                    <Label fx:id="namaLabel"
+                           text="MARETA EKA PRATIWI"
+                           styleClass="user-name"
+                           wrapText="true"/>
+
+                    <Label fx:id="roleLabel"
+                           text="Admin"
+                           styleClass="user-role"/>
+                </VBox>
+            </HBox>
+
+            <Region prefHeight="20"/>
+
+            <!-- MENU SIDEBAR -->
+            <Button
+                    fx:id="btnDashboard"
+                    text="Dashboard"
+                    styleClass="sidebar-item-active"
+                    maxWidth="Infinity"
+                    onAction="#showDashboard"/>
+
+            <Button
+                    fx:id="btnRoom"
+                    text="Room"
+                    styleClass="sidebar-item"
+                    maxWidth="Infinity"
+                    onAction="#showRoom"/>
+
+            <Button
+                    fx:id="btnKaryawan"
+                    text="Karyawan"
+                    styleClass="sidebar-item"
+                    maxWidth="Infinity"
+                    onAction="#showKaryawan"/>
+
+            <Button
+                    fx:id="btnMenuFnb"
+                    text="Menu F&amp;B"
+                    styleClass="sidebar-item"
+                    maxWidth="Infinity"
+                    onAction="#showMenuFnb"/>
+
+            <Button
+                    fx:id="btnInventaris"
+                    text="Inventaris"
+                    styleClass="sidebar-item"
+                    maxWidth="Infinity"
+                    onAction="#showInventaris"/>
+
+            <Button
+                    fx:id="btnCustomer"
+                    text="Customer"
+                    styleClass="sidebar-item"
+                    maxWidth="Infinity"
+                    onAction="#showCustomer"/>
+
+            <Button
+                    fx:id="btnDenda"
+                    text="Denda"
+                    styleClass="sidebar-item"
+                    maxWidth="Infinity"
+                    onAction="#showDenda"/>
+
+            <Button
+                    fx:id="btnLaporan"
+                    text="Laporan"
+                    styleClass="sidebar-item"
+                    maxWidth="Infinity"
+                    onAction="#showLaporan"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Button
+                    fx:id="btnLogout"
+                    text="⇥ LOGOUT"
+                    styleClass="logout-btn"
+                    onAction="#handleLogout"/>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="20">
+            <padding>
+                <Insets top="25" right="35" bottom="25" left="35"/>
+            </padding>
+
+            <HBox alignment="CENTER_RIGHT">
+                <VBox alignment="CENTER_RIGHT">
+                    <Label text="DASHBOARD ADMIN"
+                           styleClass="page-title"/>
+
+                    <Label fx:id="loginTerakhirLabel"
+                           text="Login Terakhir : 28 Juni 2026"
+                           styleClass="page-subtitle"/>
+                </VBox>
+            </HBox>
+
+            <HBox spacing="20">
+
+                <VBox styleClass="stat-card, stat-card-dark"
+                      HBox.hgrow="ALWAYS">
+
+                    <Label text="Total Room"
+                           styleClass="stat-title"/>
+
+                    <Label fx:id="totalRoomLabel"
+                           text="0"
+                           styleClass="stat-value"/>
+
+                </VBox>
+
+                <VBox styleClass="stat-card, stat-card-pink"
+                      HBox.hgrow="ALWAYS">
+
+                    <Label text="Karyawan Aktif"
+                           styleClass="stat-title"/>
+
+                    <Label fx:id="karyawanAktifLabel"
+                           text="0"
+                           styleClass="stat-value"/>
+
+                </VBox>
+
+                <VBox styleClass="stat-card, stat-card-maroon"
+                      HBox.hgrow="ALWAYS">
+
+                    <Label text="Customer Terdaftar"
+                           styleClass="stat-title"/>
+
+                    <Label fx:id="customerTerdaftarLabel"
+                           text="0"
+                           styleClass="stat-value"/>
+
+                </VBox>
+
+            </HBox>
+
+            <HBox styleClass="section-header">
+
+                <Label text="Aktivitas Terbaru"
+                       styleClass="section-header-label"/>
+
+            </HBox>
+
+            <VBox fx:id="activityContainer"
+                  spacing="18"
+                  styleClass="activity-panel"
+                  VBox.vgrow="ALWAYS"/>
+
+        </VBox>
+    </center>
+
+</BorderPane>

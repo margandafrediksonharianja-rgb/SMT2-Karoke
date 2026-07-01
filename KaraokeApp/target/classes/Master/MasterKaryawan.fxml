@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox spacing="18"
+      styleClass="root-bg"
+      stylesheets="@../style.css"
+      xmlns:fx="http://javafx.com/fxml/1"
+      xmlns="http://javafx.com/javafx/17"
+      fx:controller="org.example.karaokeapp.ControlMaster.MasterKaryawanController">
+
+    <padding>
+        <Insets top="24" right="28" bottom="24" left="28"/>
+    </padding>
+
+    <!-- ================= JUDUL ================= -->
+
+    <Label text="Master Karyawan"
+           style="-fx-font-size:24px;
+                  -fx-font-weight:bold;
+                  -fx-text-fill:#1a1a2e;">
+        <font>
+            <Font size="24"/>
+        </font>
+    </Label>
+
+    <!-- ================= FORM ================= -->
+    <!-- Layout dibuat full-width mengikuti parent, tidak fix lagi -->
+
+    <VBox spacing="18"
+          alignment="CENTER"
+          maxWidth="Infinity"
+          VBox.vgrow="NEVER"
+          style="-fx-background-color:white;
+                 -fx-border-color:#d0d0d0;
+                 -fx-border-radius:10;
+                 -fx-background-radius:10;">
+
+        <padding>
+            <Insets top="28"
+                    right="35"
+                    bottom="28"
+                    left="35"/>
+        </padding>
+
+        <!-- ID -->
+
+        <HBox spacing="30"
+              alignment="CENTER_LEFT"
+              maxWidth="Infinity">
+
+            <Label text="ID Karyawan"
+                   prefWidth="180"
+                   style="-fx-font-size:15px;
+                          -fx-font-weight:bold;"/>
+
+            <TextField fx:id="idKaryawanTF"
+                       editable="false"
+                       prefHeight="40"
+                       maxWidth="Infinity"
+                       HBox.hgrow="ALWAYS"
+                       promptText="Auto Generate"
+                       style="-fx-background-color:#eeeeee;
+                              -fx-background-radius:6;
+                              -fx-border-radius:6;
+                              -fx-font-size:14px;"/>
+
+        </HBox>
+
+        <!-- Nama -->
+
+        <HBox spacing="30"
+              alignment="CENTER_LEFT"
+              maxWidth="Infinity">
+
+            <Label text="Nama"
+                   prefWidth="180"
+                   style="-fx-font-size:15px;
+                          -fx-font-weight:bold;"/>
+
+            <TextField fx:id="namaTF"
+                       prefHeight="40"
+                       maxWidth="Infinity"
+                       HBox.hgrow="ALWAYS"
+                       promptText="Masukkan nama lengkap"/>
+
+        </HBox>
+
+        <!-- Posisi -->
+        <!-- ComboBox: Manager, Kasir, Admin -->
+
+        <HBox spacing="30"
+              alignment="CENTER_LEFT"
+              maxWidth="Infinity">
+
+            <Label text="Posisi"
+                   prefWidth="180"
+                   style="-fx-font-size:15px;
+                          -fx-font-weight:bold;"/>
+
+            <ComboBox fx:id="posisiCB"
+                      prefHeight="40"
+                      maxWidth="Infinity"
+                      HBox.hgrow="ALWAYS"
+                      promptText="Pilih Posisi"
+                      style="-fx-font-size:14px;"/>
+
+        </HBox>
+
+        <!-- Alamat -->
+
+        <HBox spacing="30"
+              alignment="CENTER_LEFT"
+              maxWidth="Infinity">
+
+            <Label text="Alamat"
+                   prefWidth="180"
+                   style="-fx-font-size:15px;
+                          -fx-font-weight:bold;"/>
+
+            <TextField fx:id="alamatTF"
+                       prefHeight="40"
+                       maxWidth="Infinity"
+                       HBox.hgrow="ALWAYS"
+                       promptText="Masukkan alamat"/>
+
+        </HBox>
+
+        <!-- Email -->
+
+        <HBox spacing="30"
+              alignment="CENTER_LEFT"
+              maxWidth="Infinity">
+
+            <Label text="Email"
+                   prefWidth="180"
+                   style="-fx-font-size:15px;
+                          -fx-font-weight:bold;"/>
+
+            <TextField fx:id="emailTF"
+                       prefHeight="40"
+                       maxWidth="Infinity"
+                       HBox.hgrow="ALWAYS"
+                       promptText="contoh@email.com"/>
+
+        </HBox>
+
+        <!-- Nomor Telepon -->
+        <!-- Validasi: hanya angka, maksimal 13 digit (lihat controller) -->
+
+        <HBox spacing="30"
+              alignment="CENTER_LEFT"
+              maxWidth="Infinity">
+
+            <Label text="Nomor Telepon"
+                   prefWidth="180"
+                   style="-fx-font-size:15px;
+                          -fx-font-weight:bold;"/>
+
+            <TextField fx:id="nomorTeleponTF"
+                       prefHeight="40"
+                       maxWidth="Infinity"
+                       HBox.hgrow="ALWAYS"
+                       promptText="08xxxxxxxxxxx (maks 13 digit)"/>
+
+        </HBox>
+
+        <!-- Username -->
+
+        <HBox spacing="30"
+              alignment="CENTER_LEFT"
+              maxWidth="Infinity">
+
+            <Label text="Username"
+                   prefWidth="180"
+                   style="-fx-font-size:15px;
+                          -fx-font-weight:bold;"/>
+
+            <TextField fx:id="usernameTF"
+                       prefHeight="40"
+                       maxWidth="Infinity"
+                       HBox.hgrow="ALWAYS"
+                       promptText="Masukkan Username"/>
+
+        </HBox>
+
+        <!-- Password -->
+
+        <HBox spacing="30"
+              alignment="CENTER_LEFT"
+              maxWidth="Infinity">
+
+            <Label text="Password"
+                   prefWidth="180"
+                   style="-fx-font-size:15px;
+                          -fx-font-weight:bold;"/>
+
+            <PasswordField fx:id="passwordTF"
+                           prefHeight="40"
+                           maxWidth="Infinity"
+                           HBox.hgrow="ALWAYS"
+                           promptText="Masukkan Password"/>
+
+        </HBox>
+        <!-- ================= TOMBOL ================= -->
+
+        <HBox spacing="20"
+              alignment="CENTER"
+              style="-fx-padding:20 0 5 0;">
+
+            <Button fx:id="simpanBtn"
+                    text="💾 SIMPAN"
+                    prefWidth="160"
+                    prefHeight="48"
+                    onAction="#handleSimpan"
+                    style="-fx-background-color:#27ae60;
+                           -fx-text-fill:white;
+                           -fx-font-size:14px;
+                           -fx-font-weight:bold;
+                           -fx-background-radius:8;
+                           -fx-cursor:hand;"/>
+
+            <Button fx:id="updateBtn"
+                    text="✏️ UPDATE"
+                    prefWidth="160"
+                    prefHeight="48"
+                    onAction="#handleUpdate"
+                    style="-fx-background-color:#2980b9;
+                           -fx-text-fill:white;
+                           -fx-font-size:14px;
+                           -fx-font-weight:bold;
+                           -fx-background-radius:8;
+                           -fx-cursor:hand;"/>
+
+            <Button fx:id="hapusBtn"
+                    text="🗑️ HAPUS"
+                    prefWidth="160"
+                    prefHeight="48"
+                    onAction="#handleHapus"
+                    style="-fx-background-color:#e74c3c;
+                           -fx-text-fill:white;
+                           -fx-font-size:14px;
+                           -fx-font-weight:bold;
+                           -fx-background-radius:8;
+                           -fx-cursor:hand;"/>
+
+            <Button fx:id="resetBtn"
+                    text="🔄 RESET"
+                    prefWidth="160"
+                    prefHeight="48"
+                    onAction="#handleReset"
+                    style="-fx-background-color:#7f8c8d;
+                           -fx-text-fill:white;
+                           -fx-font-size:14px;
+                           -fx-font-weight:bold;
+                           -fx-background-radius:8;
+                           -fx-cursor:hand;"/>
+
+        </HBox>
+
+    </VBox>
+
+    <!-- ================= TABEL ================= -->
+
+    <Label text="Data Karyawan"
+           style="-fx-font-size:16px;
+                  -fx-font-weight:bold;
+                  -fx-text-fill:#1a1a2e;"/>
+
+    <!-- ================= SEARCH BY ID ================= -->
+    <!-- Memanggil sp_GetKaryawanByID, hasil langsung tampil di tabel di bawahnya -->
+
+    <HBox spacing="12"
+          alignment="CENTER_LEFT"
+          maxWidth="Infinity">
+
+        <TextField fx:id="searchIdTF"
+                   prefHeight="38"
+                   prefWidth="280"
+                   promptText="Cari berdasarkan ID Karyawan (contoh: KRY001)"/>
+
+        <Button fx:id="searchBtn"
+                text="🔍 CARI"
+                prefHeight="38"
+                prefWidth="120"
+                onAction="#handleSearch"
+                style="-fx-background-color:#34495e;
+                       -fx-text-fill:white;
+                       -fx-font-size:13px;
+                       -fx-font-weight:bold;
+                       -fx-background-radius:6;
+                       -fx-cursor:hand;"/>
+
+        <Button fx:id="searchResetBtn"
+                text="✖ TAMPILKAN SEMUA"
+                prefHeight="38"
+                onAction="#handleSearchReset"
+                style="-fx-background-color:#bdc3c7;
+                       -fx-text-fill:#1a1a2e;
+                       -fx-font-size:13px;
+                       -fx-font-weight:bold;
+                       -fx-background-radius:6;
+                       -fx-cursor:hand;"/>
+
+    </HBox>
+
+    <TableView fx:id="karyawanTable"
+               VBox.vgrow="ALWAYS"
+               maxWidth="Infinity"
+               style="-fx-font-size:13px;">
+
+        <columns>
+
+            <TableColumn fx:id="colId"
+                         text="ID Karyawan"
+                         prefWidth="120"/>
+
+            <TableColumn fx:id="colNama"
+                         text="Nama"
+                         prefWidth="210"/>
+
+            <TableColumn fx:id="colPosisi"
+                         text="Posisi"
+                         prefWidth="120"/>
+
+            <TableColumn fx:id="colAlamat"
+                         text="Alamat"
+                         prefWidth="170"/>
+
+            <TableColumn fx:id="colEmail"
+                         text="Email"
+                         prefWidth="230"/>
+
+            <TableColumn fx:id="colTelepon"
+                         text="No. Telepon"
+                         prefWidth="150"/>
+
+            <TableColumn fx:id="colUsername"
+                         text="Username"
+                         prefWidth="150"/>
+
+            <TableColumn fx:id="colStatus"
+                         text="Status"
+                         prefWidth="110"/>
+
+        </columns>
+
+        <placeholder>
+
+            <Label text="Belum ada data karyawan."
+                   style="-fx-font-size:14px;
+                          -fx-text-fill:#888888;"/>
+
+        </placeholder>
+
+    </TableView>
+
+</VBox>
